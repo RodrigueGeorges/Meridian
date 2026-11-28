@@ -261,6 +261,17 @@ for (const mode of ['memory', 'postgres'] as const) {
       }
     });
 
+    it('écran de paiement prêt à poser : composant servi à toute caisse, démo sans script en ligne', async () => {
+      const r = await fetch(`${base}/sdk/meridian-checkout.js`);
+      expect(r.status).toBe(200);
+      expect(r.headers.get('content-type')).toMatch(/javascript/);
+      expect(r.headers.get('access-control-allow-origin')).toBe('*');
+      expect(await r.text()).toContain("customElements.define('meridian-checkout'");
+      const page = await (await fetch(`${base}/portal/caisse.html`)).text();
+      expect(page).toContain('<meridian-checkout');
+      expect(page).not.toMatch(/<script>(?!<\/script>)|<style>/);
+    });
+
     it('mesure d\'audience : compteurs anonymes, lecture protégée', async () => {
       const beacon = (b: unknown) => fetch(`${base}/v1/a`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(b) });
       expect((await beacon({ e: 'view', p: '/fr/', l: 'fr', r: 'linkedin.com' })).status).toBe(204);

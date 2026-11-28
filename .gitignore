@@ -3,3 +3,8 @@ node_modules/
 *.jsonl
 rapport-sandbox*.md
 coverage/
+sdks/java/build/
+sdks/java/.gradle/
+sdks/dotnet/**/bin/
+sdks/dotnet/**/obj/
+sdks/swift/.build/

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SDK Meridian pour caisses Windows et .NET : .NET Framework 4.6.1+ (via netstandard2.0), .NET 6 et suivants. -->
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Meridian</RootNamespace>
+    <PackageId>Meridian.Sdk</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Un seul code pour encaisser avec toutes les solutions de paiement du catalogue Meridian.</Description>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+</Project>

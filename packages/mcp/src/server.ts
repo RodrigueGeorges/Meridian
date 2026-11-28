@@ -1,5 +1,5 @@
 // Serveur MCP Meridian : expose l'API à un assistant de code (Claude Code, Cursor…) chez l'éditeur.
-// Règle de sûreté : lecture avec toute clé ; création de paiement et routage uniquement avec une clé de test (mk_test_).
+// Règle de sûreté : lecture avec toute clé ; création de paiement et branchement du PSP uniquement avec une clé de test (mk_test_).
 // Aucun outil ne rembourse ni n'annule : ces actions restent dans la caisse ou la console.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';

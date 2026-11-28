@@ -155,6 +155,8 @@ importers:
         specifier: ^5
         version: 5.12.1
 
+  packages/checkout-ui: {}
+
   packages/core: {}
 
   packages/engine:

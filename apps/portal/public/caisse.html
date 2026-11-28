@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meridian — écran de paiement dans une caisse (démo)</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="caisse.css">
+</head>
+<body>
+<header>
+  <div><h1>Votre caisse, avec l’écran de paiement Meridian</h1>
+  <p>Démo en mode test : catalogue réel, PSP simulés. L’éditeur pose ce composant dans sa caisse ; Meridian l’intègre et le maintient.</p></div>
+</header>
+<main>
+  <section aria-labelledby="h-screen">
+    <h2 id="h-screen">Dans la caisse</h2>
+    <div class="tabs" role="group" aria-label="Écran">
+      <button type="button" data-mode="pay" aria-pressed="true">Encaisser 24,50 €</button>
+      <button type="button" data-mode="connect" aria-pressed="false">Choisir et brancher le PSP</button>
+    </div>
+    <meridian-checkout id="co" mode="pay" amount="2450" pos-id="pos_demo_FR" lang="fr"></meridian-checkout>
+    <p id="evt" role="status" style="color:#5b607a;font-size:14px"></p>
+  </section>
+  <section aria-labelledby="h-code">
+    <h2 id="h-code">Ce que l’éditeur ajoute à sa caisse</h2>
+<pre><code>&lt;script type="module" src="https://…/sdk/meridian-checkout.js"&gt;&lt;/script&gt;
+
+&lt;meridian-checkout mode="pay" amount="2450"
+  pos-id="pos_paris_02" base-url="https://votre-serveur/meridian"&gt;
+&lt;/meridian-checkout&gt;
+
+&lt;!-- Choix du PSP et branchement en un clic --&gt;
+&lt;meridian-checkout mode="connect" pos-id="pos_paris_02"
+  base-url="https://votre-serveur/meridian"&gt;
+&lt;/meridian-checkout&gt;</code></pre>
+    <p style="color:#5b607a;font-size:14px">En production, <code>base-url</code> pointe vers le serveur de l’éditeur, qui ajoute la clé Meridian : aucune clé dans le navigateur. Le composant émet <code>meridian-result</code> et <code>meridian-connected</code>.</p>
+  </section>
+</main>
+<script type="module" src="caisse.js"></script>
+</body>
+</html>

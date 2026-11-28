@@ -1,0 +1,12 @@
+[hidden]{display:none!important}
+  body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;background:#f4f5fa;color:#141833}
+  header{padding:20px 32px;border-bottom:1px solid #e6e7f2;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  header p{margin:0;color:#5b607a;font-size:14px;max-width:640px}
+  h1{font-size:20px;margin:0}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:32px;max-width:1200px;margin:0 auto}
+  section h2{font-size:15px;margin:0 0 10px;color:#5b607a;font-weight:500}
+  pre{background:#141833;color:#e6e7f2;border-radius:12px;padding:16px;font-size:13px;overflow:auto}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #c9cbe0;background:#fff;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:#141833;color:#fff;border-color:#141833}
+  @media (max-width:820px){main{grid-template-columns:1fr;padding:16px}}

@@ -70,7 +70,7 @@
         <li><b data-i18n="v12.w1.h">Prix publics, sourcés</b><span data-i18n="v12.w1.p">Relevés sur le site de chaque PSP, datés.</span></li>
         <li><b data-i18n="v12.w2.h">Tout-en-un ou votre banque</b><span data-i18n="v12.w2.p">Acceptation et acquisition, ensemble ou séparées.</span></li>
         <li><b data-i18n="v12.w3.h">Branché en un clic</b><span data-i18n="v12.w3.p">Le même code pour tout terminal et tout PSP.</span></li>
-        <li><b data-i18n="v14.w4.h">Votre facture, lue par l’IA</b><span data-i18n="v14.w4.p">Mistral AI lit le relevé, le code calcule l’économie.</span> <a href="#ai" data-i18n="v14.w4.a">Essayer sur un exemple</a></li>
+        <li><b data-i18n="v14.w4.h">Votre facture, lue par l’IA</b><span data-i18n="v14.w4.p">L’IA lit votre relevé et calcule l’économie.</span> <a href="#ai" data-i18n="v14.w4.a">Essayer sur un exemple</a></li>
       </ul>
     </div>
 
@@ -119,12 +119,12 @@
     <ul class="trust-facts">
       <li><b data-i18n="trust.1.h">Aucun fonds détenu</b><span data-i18n="trust.1.p">Les fonds vont du PSP au marchand, sans passer par nous.</span></li>
       <li><b data-i18n="trust.2.h">Aucune donnée de carte</b><span data-i18n="trust.2.p">Le terminal et le PSP gardent la carte ; Meridian ne voit que les 4 derniers chiffres.</span></li>
-      <li><b data-i18n="trust.3.h">Journal signé et vérifiable</b><span data-i18n="trust.3.p">Chaque étape est chaînée (SHA-256) et signée avant d'être envoyée.</span></li>
+      <li><b data-i18n="trust.3.h">Chaque paiement prouvé</b><span data-i18n="trust.3.p">Un historique signé de chaque étape : impossible de le modifier sans que cela se voie.</span></li>
     </ul>
   </div>
 
   <div class="wrap proof">
-    <p><b data-i18n="v9.proof.h">Et quand le réseau coupe ?</b> <span data-i18n="v11.proof.p">Meridian garde le paiement en cours et retrouve son issue réelle : zéro double débit sur 25 séquences de pannes aléatoires, rejouées à chaque version.</span> <a class="link" href="#demo" data-i18n="v9.proof.cta">Voir la démo de panne</a></p>
+    <p><b data-i18n="v9.proof.h">Et quand le réseau coupe ?</b> <span data-i18n="v11.proof.p">Meridian garde le paiement en cours et retrouve son issue réelle : jamais de double débit, même quand le réseau coupe.</span> <a class="link" href="#demo" data-i18n="v9.proof.cta">Voir la démo de panne</a></p>
   </div>
 
   <div class="wrap market">
@@ -135,13 +135,14 @@
   <section class="ai-band" id="ai" aria-labelledby="aiH">
     <div class="wrap ai-grid">
       <div class="ai-txt">
-        <p class="eyebrow" data-i18n="v14.ai.k">IA européenne, par Mistral AI</p>
+        <p class="eyebrow" data-i18n="v14.ai.k">L’IA européenne, au service de chacun</p>
         <h2 id="aiH" data-i18n="v14.ai.h">Déposez votre relevé de commissions. Voyez ce que vous paieriez ailleurs.</h2>
-        <p class="lede" data-i18n="v14.ai.p">Mistral OCR lit le PDF, même scanné ; Mistral Medium en extrait les chiffres ; le code calcule le coût chez chaque PSP du catalogue à partir de ses prix publics. Le modèle lit, il ne classe pas.</p>
+        <p class="lede" data-i18n="v14.ai.p">L’IA de Mistral AI lit le relevé ; Meridian calcule ce que vous paieriez chez chaque prestataire du catalogue. Les prix viennent des sites des PSP, jamais d’un avis du modèle.</p>
         <ul class="ai-list">
+          <li><b data-i18n="v16.ai.gen.h">L’IA qui fait l’intégration, des deux côtés</b> <span data-i18n="v16.ai.gen.p">Notre IA écrit l’intégration de chaque caisse et le connecteur de chaque PSP à partir de leur documentation ; nos tests de panne les valident et nous les maintenons. Résultat : un éditeur ou un PSP de plus en quelques jours.</span></li>
           <li><b data-i18n="v13.ai.2.h">Conseiller</b> <span data-i18n="v13.ai.2.p">« Restaurant, 40 000 € par mois, beaucoup de touristes, je garde ma banque » devient un profil chiffré et une liste d'offres classées par coût.</span></li>
           <li><b data-i18n="v13.ai.3.h">Assistant de support</b> <span data-i18n="v13.ai.3.p">Quand le caissier appelle, le support voit en clair ce qui est arrivé au paiement et ce qu'il faut faire, d'après le journal signé.</span></li>
-          <li><b data-i18n="v14.ai.eu.h">Traité dans l’UE</b> <span data-i18n="v14.ai.eu.p">Point d’accès européen de Mistral AI ; relevé non conservé ; IBAN, e-mails et numéros masqués avant l’analyse ; aucun modèle dans le chemin du paiement.</span></li>
+          <li><b data-i18n="v14.ai.eu.h">Vos données restent en Europe</b> <span data-i18n="v14.ai.eu.p">Mistral AI est une entreprise française ; votre relevé n’est pas conservé, et l’IA n’intervient jamais dans un paiement.</span></li>
         </ul>
       </div>
       <div class="ai-demo" aria-live="polite">
@@ -162,7 +163,7 @@
   <section class="gain-band" aria-labelledby="gainH">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow" data-i18n="v12.gain.k">Ce que chacun gagne</p><h2 id="gainH" data-i18n="v12.gain.h">Moins de temps perdu, pour chacun.</h2></div>
-      <div class="gains"><article><h3 data-i18n="v12.gain.m.h">Le marchand</h3><p data-i18n="v12.gain.m.p">Compare les prix et les fonctions sans démarcher, choisit, puis ouvre son compte depuis sa caisse.</p></article><article><h3 data-i18n="v12.gain.e.h">L'éditeur</h3><p data-i18n="v12.gain.e.p">Ne développe plus un PSP par client et ne refuse plus de marchand : tout le catalogue avec une intégration.</p></article><article><h3 data-i18n="v12.gain.d.h">Le distributeur</h3><p data-i18n="v12.gain.d.p">Installe le même agent partout et propose le choix du PSP comme un service à ses clients.</p></article><article><h3 data-i18n="v12.gain.p.h">Le PSP</h3><p data-i18n="v12.gain.p.p">Reçoit des marchands déjà équipés et branchés, sans intégration éditeur par éditeur.</p></article></div>
+      <div class="gains"><article><h3 data-i18n="v12.gain.m.h">Le marchand</h3><p data-i18n="v12.gain.m.p">Compare les prix et les fonctions sans démarcher, choisit, puis ouvre son compte depuis sa caisse.</p></article><article><h3 data-i18n="v12.gain.e.h">L'éditeur</h3><p data-i18n="v12.gain.e.p">Ne développe plus un PSP par client et ne refuse plus de marchand : tout le catalogue, avec une intégration écrite et maintenue par Meridian.</p></article><article><h3 data-i18n="v12.gain.d.h">Le distributeur</h3><p data-i18n="v12.gain.d.p">Installe le même agent partout et propose le choix du PSP comme un service à ses clients.</p></article><article><h3 data-i18n="v12.gain.p.h">Le PSP</h3><p data-i18n="v12.gain.p.p">Reçoit des marchands déjà équipés et branchés, sans intégration éditeur par éditeur.</p></article></div>
     </div>
   </section>
 
@@ -215,21 +216,6 @@
     </div>
   </section>
 
-  <section class="modes-band" aria-labelledby="mdH">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="md2.k">Tous les branchements</p>
-        <h2 id="mdH" data-i18n="md2.h">Une seule API, quel que soit le branchement.</h2>
-        <p class="lede" data-i18n="md2.p">Caisse installée ou en ligne, terminal du magasin ou PSP dans le cloud, protocole existant ou nouvelle intégration : les mêmes cinq appels, le même journal signé, la même preuve.</p>
-      </div>
-      <ol class="modes">
-        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span class="core">Meridian</span><i></i><span>PSP</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.1.h">PSP dans le cloud</h3><p data-i18n="md2.1.p">La caisse appelle Meridian, qui pilote le terminal par l'API du PSP.</p><p class="mstate m-ok"><span><span data-i18n="md2.s.ok">Disponible</span> · Stripe Terminal</span></p></li>
-        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span data-i18n="md2.n.agent">Agent du magasin</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.2.h">Terminal du magasin, en local</h3><p data-i18n="md2.2.p">La caisse installée parle à l'agent Meridian du magasin, qui pilote le TPE en Caisse-AP, ZVT ou nexo. Fonctionne sans Internet.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
-        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.saas">Caisse en ligne</span><i></i><span class="core">Meridian</span><i></i><span data-i18n="md2.n.agent">Agent du magasin</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.3.h">Terminal du magasin, depuis une caisse en ligne</h3><p data-i18n="md2.3.p">La caisse SaaS appelle l'API Meridian, qui relaie à l'agent du magasin par une connexion sortante : aucun port à ouvrir.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
-        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span class="core">Meridian</span><i></i><span>PSP</span></p><h3 data-i18n="md2.4.h">Caisse existante, sans développement</h3><p data-i18n="v11.md4.p">La caisse garde sa trame Concert, ZVT ou nexo et parle à Meridian comme à un terminal ; Meridian fait passer le paiement par le PSP choisi.</p><p class="mstate m-ok"><span data-i18n="md2.s.demo">Disponible en démonstration</span></p></li>
-        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.app">Application</span><i></i><span data-i18n="md2.n.sdk">SDK du PSP</span><i></i><span class="core">Meridian</span></p><h3 data-i18n="md2.5.h">Sur le téléphone ou la tablette</h3><p data-i18n="md2.5.p">Encaissement sans terminal avec le Tap to Pay du PSP ; Meridian suit et prouve chaque paiement.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
-      </ol>
-  </section>
 
   <section class="bento-band" aria-labelledby="btH">
     <div class="wrap">
@@ -240,7 +226,7 @@
       </div>
       <div class="bento">
         <article class="tile t-4">
-          <div class="tile-txt"><h3 data-i18n="bt.1.h">Fait pour votre logiciel</h3><p data-i18n="bt.1.p">Cinq appels, un SDK : la caisse se branche à un PSP ou au TPE du magasin, et vos caisses Concert, ZVT ou nexo passent telles quelles.</p></div>
+          <div class="tile-txt"><h3 data-i18n="bt.1.h">Fait pour votre logiciel</h3><p data-i18n="bt.1.p">Nous écrivons et maintenons l’intégration : la caisse se branche à un PSP ou au TPE du magasin, et vos caisses Concert, ZVT ou nexo passent telles quelles.</p></div>
           <div class="ui ui-proto" aria-hidden="true">
             <div class="pcol"><span class="chip">Concert</span><span class="chip">ZVT</span><span class="chip">nexo</span><span class="chip mono">SDK · API</span></div>
             <div class="pwire"></div>
@@ -350,13 +336,13 @@
       <details><summary data-i18n="v12.faq.p.q">Les prix affichés sont-ils à jour ?</summary><p data-i18n="v12.faq.p.a">Ce sont les prix publics relevés sur le site de chaque PSP, avec la date du relevé et le lien vers la source. Les tarifs négociés, sur devis ou en interchange++, renvoient à la grille du PSP.</p></details>
       <details><summary data-i18n="v12.faq.a.q">Meridian ouvre-t-il le compte à ma place ?</summary><p data-i18n="v12.faq.a.a">Non. Le bouton « Ouvrir un compte » mène au parcours du PSP : le contrat, la vérification d'identité et les fonds restent chez lui. Meridian branche ensuite le compte à la caisse.</p></details>
       <details><summary data-i18n="v13.faq.d.q">Que devient la facture déposée ?</summary><p data-i18n="v13.faq.d.a">Elle est lue pour en extraire les chiffres, puis oubliée : elle n'est ni conservée ni journalisée. Les IBAN, e-mails, téléphones et numéros longs sont masqués avant l'envoi au modèle.</p></details>
-      <details><summary data-i18n="v13.faq.m.q">Quels modèles d'IA utilisez-vous ?</summary><p data-i18n="v14.faq.m.a">Ceux de Mistral AI, sur son point d’accès européen : Mistral OCR et Mistral Medium pour lire les relevés, Mistral Small pour le conseiller et l’assistant de support, Mistral Medium en interne pour préparer les connecteurs de nouveaux PSP. Aucun modèle n’intervient dans un paiement.</p></details>
+      <details><summary data-i18n="v13.faq.m.q">Quels modèles d'IA utilisez-vous ?</summary><p data-i18n="v14.faq.m.a">Celle de Mistral AI, entreprise française, sur ses serveurs européens. Elle lit les relevés, conseille, explique les paiements au support et prépare les connecteurs de nouveaux PSP. Elle n’intervient jamais dans un paiement.</p></details>
       <details><summary data-i18n="faq.6.q">Qui paie, et comment ?</summary><p data-i18n="v12.faq.6.a">Les PSP rémunèrent l'apport de marchands, comme dans leurs programmes partenaires existants : une commission par marchand actif ou une part du volume, aux mêmes conditions pour tous, dont une part revient à l'éditeur. Le marchand ne paie rien de plus à Meridian, et Meridian ne touche jamais aux fonds.</p></details>
-      <details><summary data-i18n="v5.faq.7.q">Comment un PSP entre-t-il dans le catalogue ?</summary><p data-i18n="v5.faq.7.a">Il décrit son API dans un module déclaratif. Le module passe les 8 scénarios de panne contre sa sandbox ; le rapport conditionne la publication.</p></details>
+      <details><summary data-i18n="v5.faq.7.q">Comment un PSP entre-t-il dans le catalogue ?</summary><p data-i18n="v5.faq.7.a">Il nous donne sa documentation et un compte de test : notre IA écrit son module, nos ingénieurs le relisent, puis il rejoue les 8 scénarios de panne contre sa sandbox ; le rapport conditionne la publication.</p></details>
     </div></div>
     <div class="faq-g"><h3 data-i18n="v15.faq.g2">Intégration et exploitation</h3><div class="faq">
       <details><summary data-i18n="v11.faq.t.q">Quels terminaux et quels PSP fonctionnent aujourd'hui ?</summary><p data-i18n="v11.faq.t.a">Disponible : Stripe Terminal. En validation sur matériel réel : les TPE en Caisse-AP sur IP, ZVT et nexo par l'agent du magasin, et le Tap to Pay. En préparation : Adyen, Mollie, Square et SumUp. Prévu : Viva. Le programme pilote fixe l'ordre des suivants.</p></details>
-      <details><summary data-i18n="v11.faq.i.q">Combien de temps pour intégrer ?</summary><p data-i18n="v11.faq.i.a">Cinq appels avec le SDK, en sandbox dès le premier jour. Le programme pilote mesure le temps réel jusqu'au premier paiement en production ; nous le publierons.</p></details>
+      <details><summary data-i18n="v11.faq.i.q">Qui fait l’intégration, et en combien de temps ?</summary><p data-i18n="v11.faq.i.a">Nous. Notre IA écrit l’intégration à partir de votre documentation ou de votre code, nos ingénieurs la testent contre les scénarios de panne, vous la relisez et la validez ; ensuite, nous la maintenons. Le programme pilote mesure le temps réel jusqu’au premier paiement en production ; nous le publierons.</p></details>
       <details><summary data-i18n="faq.4.q">Mes caisses Concert ou ZVT doivent-elles changer ?</summary><p data-i18n="faq.4.a">Non.</p></details>
       <details><summary data-i18n="v11.faq.o.q">Que se passe-t-il sans Internet ?</summary><p data-i18n="v11.faq.o.a">Avec une caisse installée, l'agent pilote le TPE en local : le paiement fonctionne tant que le terminal joint sa banque. Avec une caisse en ligne, la caisse doit joindre Meridian ; si l'agent du magasin est hors ligne, rien n'est envoyé et le PSP de secours choisi par le marchand peut prendre le relais.</p></details>
       <details><summary data-i18n="v11.faq.s.q">Qui fait le support quand le caissier appelle ?</summary><p data-i18n="v11.faq.s.a">L'éditeur ou le distributeur garde le premier niveau, avec la console : chaque paiement y a son journal, étape par étape. Meridian assure le second niveau sur le connecteur et l'agent. Le PSP reste responsable du terminal, de l'acceptation et des fonds.</p></details>
@@ -377,7 +363,7 @@
       <div class="closing-txt">
         <p class="closing-k" data-i18n="v6.pilot.k">Programme pilote éditeurs</p>
         <h2 data-i18n="v6.pilot.h">Les premiers éditeurs fixent le catalogue avec nous.</h2>
-        <p class="closing-p" data-i18n="v6.pilot.p">Accès anticipé à l'API, choix des prochains PSP intégrés, accompagnement de nos ingénieurs jusqu'au premier paiement en production.</p>
+        <p class="closing-p" data-i18n="v6.pilot.p">Intégration écrite et maintenue par Meridian, choix des prochains PSP intégrés, accompagnement de nos ingénieurs jusqu’au premier paiement en production.</p>
       </div>
       <div class="ctas"><button class="btn light" type="button" data-contact="software" data-i18n="v6.pilot.cta">Candidater au programme</button><a class="btn ghost-l" href="#demo" data-i18n="v15.cta.demo">Voir la démo</a></div>
     </div>
@@ -389,13 +375,13 @@
   <div class="wrap hero hero-sub">
     <p class="eyebrow" data-i18n="sw.eyebrow">Pour les éditeurs de caisses et de bornes</p>
     <h1 class="display-s" data-i18n="sw.title">Ne perdez plus une vente à cause du PSP du marchand.</h1>
-    <p class="lede" data-i18n="sw.lede">Chaque marchand arrive avec son PSP. Chaque PSP coûte une intégration, une certification et de la maintenance. Avec Meridian, vous intégrez une fois et proposez tout le catalogue.</p>
+    <p class="lede" data-i18n="sw.lede">Chaque marchand arrive avec son PSP. Chaque PSP coûte une intégration, une certification et de la maintenance. Avec Meridian, nous écrivons l’intégration dans votre caisse et la maintenons : vous proposez tout le catalogue sans coder.</p>
   </div>
   <div class="wrap section split">
     <div>
       
-      <h2 data-i18n="sw.api.h">Cinq appels. Pas un de plus.</h2>
-      <p data-i18n="sw.api.p">payer, état, annuler, rembourser, reçu. Le SDK gère les rejeux, les délais et les réponses perdues. Votre code ne connaît pas le PSP.</p>
+      <h2 data-i18n="sw.api.h">Nous l’intégrons pour vous. Cinq appels.</h2>
+      <p data-i18n="sw.api.p">Payer, état, annuler, rembourser, reçu : notre IA écrit ces appels dans votre caisse à partir de votre documentation ou de votre code, vous relisez, nous maintenons. Vous préférez coder vous-même ? Le SDK gère rejeux, délais et réponses perdues.</p>
     </div>
     <pre class="code mono" tabindex="0" aria-label="Exemple de code" data-i18n-aria="a11y.code"><code><span class="c">// npm i @meridian/sdk</span>
 const m = new Meridian({ apiKey, posId });
@@ -405,6 +391,21 @@ const p = await m.waitForFinal('T-1042');
 <span class="c">// p.state → 'authorized' | 'declined' | 'cancelled'</span>
 const r = await m.receipt('T-1042');   <span class="c">// ticket + preuve</span></code></pre>
   </div>
+  <section class="modes-band" aria-labelledby="mdH">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="md2.k">Tous les branchements</p>
+        <h2 id="mdH" data-i18n="md2.h">Une seule API, quel que soit le branchement.</h2>
+        <p class="lede" data-i18n="md2.p">Caisse installée ou en ligne, terminal du magasin ou PSP dans le cloud, protocole existant ou nouvelle intégration : les mêmes cinq appels, le même journal signé, la même preuve.</p>
+      </div>
+      <ol class="modes">
+        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span class="core">Meridian</span><i></i><span>PSP</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.1.h">PSP dans le cloud</h3><p data-i18n="md2.1.p">La caisse appelle Meridian, qui pilote le terminal par l'API du PSP.</p><p class="mstate m-ok"><span><span data-i18n="md2.s.ok">Disponible</span> · Stripe Terminal</span></p></li>
+        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span data-i18n="md2.n.agent">Agent du magasin</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.2.h">Terminal du magasin, en local</h3><p data-i18n="md2.2.p">La caisse installée parle à l'agent Meridian du magasin, qui pilote le TPE en Caisse-AP, ZVT ou nexo. Fonctionne sans Internet.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
+        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.saas">Caisse en ligne</span><i></i><span class="core">Meridian</span><i></i><span data-i18n="md2.n.agent">Agent du magasin</span><i></i><span data-i18n="md2.n.tpe">TPE</span></p><h3 data-i18n="md2.3.h">Terminal du magasin, depuis une caisse en ligne</h3><p data-i18n="md2.3.p">La caisse SaaS appelle l'API Meridian, qui relaie à l'agent du magasin par une connexion sortante : aucun port à ouvrir.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
+        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.caisse">Caisse</span><i></i><span class="core">Meridian</span><i></i><span>PSP</span></p><h3 data-i18n="md2.4.h">Caisse existante, sans développement</h3><p data-i18n="v11.md4.p">La caisse garde sa trame Concert, ZVT ou nexo et parle à Meridian comme à un terminal ; Meridian fait passer le paiement par le PSP choisi.</p><p class="mstate m-ok"><span data-i18n="md2.s.demo">Disponible en démonstration</span></p></li>
+        <li class="mode"><p class="mpath" aria-hidden="true"><span data-i18n="md2.n.app">Application</span><i></i><span data-i18n="md2.n.sdk">SDK du PSP</span><i></i><span class="core">Meridian</span></p><h3 data-i18n="md2.5.h">Sur le téléphone ou la tablette</h3><p data-i18n="md2.5.p">Encaissement sans terminal avec le Tap to Pay du PSP ; Meridian suit et prouve chaque paiement.</p><p class="mstate m-run"><span data-i18n="md2.s.val">En validation sur matériel réel</span></p></li>
+      </ol>
+  </section>
   <div class="wrap section">
     <div class="sec-head"><h2 data-i18n="v11.sw.now.h">Ce qui fonctionne aujourd'hui.</h2></div>
     <div class="panel"><table class="guar now-t">
@@ -456,7 +457,7 @@ const r = await m.receipt('T-1042');   <span class="c">// ticket + preuve</span>
     </div>
   </div>
   <div class="wrap"><div class="cta-band">
-    <h2 data-i18n="sw.cta.h">Branchez votre caisse en sandbox.</h2>
+    <h2 data-i18n="sw.cta.h">Confiez-nous votre intégration.</h2>
     <div class="ctas"><button class="btn" type="button" data-contact="software" data-i18n="v11.cta2">Demander un accès pilote</button><a class="btn ghost" href="#demo" data-i18n="v11.cta1">Voir la démo terminal</a><a class="link" href="https://github.com/RodrigueGeorges/Meridian#readme" data-i18n="sw.cta.b2">Documentation technique</a></div>
   </div></div>
 </section>
@@ -466,7 +467,7 @@ const r = await m.receipt('T-1042');   <span class="c">// ticket + preuve</span>
   <div class="wrap hero hero-sub">
     <p class="eyebrow" data-i18n="psp.eyebrow">Pour les PSP et les acquéreurs</p>
     <h1 class="display-s" data-i18n="v11.psp.title">Branchez-vous aux caisses, sans une intégration par éditeur.</h1>
-    <p class="lede" data-i18n="psp.lede">Pour entrer chez un marchand, il faut être intégré dans sa caisse, éditeur par éditeur, pays par pays. Meridian vous y place en une fois, sans toucher à votre relation client.</p>
+    <p class="lede" data-i18n="psp.lede">Pour entrer chez un marchand, il faut être intégré dans sa caisse, éditeur par éditeur, pays par pays. Meridian écrit votre connecteur depuis votre documentation et vous place dans toutes les caisses intégrées, sans toucher à votre relation client.</p>
   </div>
   <div class="wrap section">
     <div class="sec-head"><h2 data-i18n="psp.keep.h">Vous gardez tout. Nous, seulement le câble.</h2></div>
@@ -480,7 +481,7 @@ const r = await m.receipt('T-1042');   <span class="c">// ticket + preuve</span>
     <div>
       
       <h2 data-i18n="psp.mod.h">Un module déclaratif, pas un projet.</h2>
-      <p data-i18n="psp.mod.p">Vous décrivez votre API dans un fichier : étapes, clés d'idempotence, lecture d'état, codes de refus. Aucun code dans le moteur. Le module est refusé s'il ne garantit pas l'idempotence.</p>
+      <p data-i18n="psp.mod.p">Notre IA écrit votre module à partir de votre documentation : étapes, clés d’idempotence, lecture d’état, codes de refus. Nos ingénieurs le relisent et nous le maintenons quand votre API évolue. Le module est refusé s’il ne garantit pas l’idempotence.</p>
     </div>
     <pre class="code mono" tabindex="0" aria-label="Exemple de module" data-i18n-aria="a11y.module"><code>{
   "id": "votre-psp",

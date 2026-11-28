@@ -1,0 +1,66 @@
+name: sdks
+# Compile chaque SDK de caisse et le teste de bout en bout contre l'API de démo (simulateurs, clé de test).
+on:
+  push:
+    paths: ["sdks/**", "packages/sdk-js/**", "apps/api/**", ".github/workflows/sdks.yml"]
+  pull_request:
+    paths: ["sdks/**", "packages/sdk-js/**", "apps/api/**", ".github/workflows/sdks.yml"]
+  workflow_dispatch:
+
+env:
+  MERIDIAN_URL: http://localhost:8080
+  MERIDIAN_KEY: mk_test_demo0123456789abcdef
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: pnpm install --frozen-lockfile
+      - name: API de démo
+        run: |
+          nohup pnpm demo > demo.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/v1/status > /dev/null && break; sleep 1; done
+      - name: Compilation Java 8 et test de bout en bout
+        working-directory: sdks/java
+        run: |
+          javac --release 8 -Xlint:-options -d build/classes $(find src -name '*.java')
+          java -cp build/classes meridian.sdk.SmokeTest
+
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: pnpm install --frozen-lockfile
+      - name: API de démo
+        run: |
+          nohup pnpm demo > demo.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/v1/status > /dev/null && break; sleep 1; done
+      - run: dotnet build sdks/dotnet/Meridian -c Release
+      - run: dotnet run --project sdks/dotnet/Meridian.Smoke -c Release
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: API de démo
+        run: |
+          nohup pnpm demo > demo.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf localhost:8080/v1/status > /dev/null && break; sleep 1; done
+      - name: Compilation et test de bout en bout
+        working-directory: sdks/swift
+        run: swift run MeridianSmoke

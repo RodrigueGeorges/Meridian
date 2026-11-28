@@ -1,0 +1,11 @@
+// SDK Meridian pour caisses Java et Android. Aucune dépendance.
+plugins { id 'java-library' }
+group = 'meridian'
+version = '0.1.0'
+java { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// Test de bout en bout contre une API en mode test : MERIDIAN_URL=… MERIDIAN_KEY=mk_test_… gradle smoke
+tasks.register('smoke', JavaExec) {
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'meridian.sdk.SmokeTest'
+}

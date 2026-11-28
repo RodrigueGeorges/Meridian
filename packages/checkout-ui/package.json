@@ -1,0 +1,9 @@
+{
+  "name": "@meridian/checkout-ui",
+  "version": "0.1.0",
+  "description": "Écran de paiement prêt à poser dans une caisse web, une borne ou une app Electron : choix et branchement du PSP, encaissement, résultat.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": { ".": "./src/meridian-checkout.js" },
+  "files": ["src"]
+}

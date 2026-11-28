@@ -1,6 +1,6 @@
 # Meridian
 
-Connecteur et catalogue de paiement pour caisses, bornes et kiosques. Le marchand compare les PSP sur leurs prix publics et leurs fonctions, garde sa banque ou choisit le tout-en-un, ouvre son compte chez le PSP et le branche en un clic. Un seul SDK côté caisse, un moteur qui garantit **zéro double débit** (journal signé, idempotence par étape, reprise après crash, bascule). Européen dès le lancement : FR, BE, NL, DE, ES, IT (et AT, CH).
+Connecteur et catalogue de paiement pour caisses, bornes et kiosques. Le marchand compare les PSP sur leurs prix publics et leurs fonctions, garde sa banque ou choisit le tout-en-un, ouvre son compte chez le PSP et le branche en un clic. Meridian écrit et maintient l'intégration des deux côtés : dans la caisse de l'éditeur (à partir de sa documentation ou de son code, relue et validée par lui) et vers chaque PSP (à partir de sa documentation). Cible : les éditeurs de caisse des commerces et restaurants indépendants. Voir `docs/service-integration.md`. Un seul SDK côté caisse, un moteur qui garantit **zéro double débit** (journal signé, idempotence par étape, reprise après crash, bascule). Européen dès le lancement : FR, BE, NL, DE, ES, IT (et AT, CH).
 
 ## Démarrer en local (5 minutes)
 
@@ -54,6 +54,8 @@ STRIPE_KEY=sk_test_… COUNTRY=DE pnpm sandbox   # sandbox Stripe réelle, par p
 | `packages/ai` | IA autour du paiement, jamais dans le paiement : Mistral AI par défaut sur son point d'accès européen, un modèle par usage (OCR et Medium pour lire les relevés, Small pour le conseiller et le support, Medium pour les brouillons de modules ; Anthropic en option), masquage des données avant envoi, sorties validées par schéma ; moteur de coût déterministe (`estimate`) |
 | `packages/mcp` | Serveur MCP pour assistants de code : lecture et comparaison du catalogue (`meridian_compare_offers`), des points de vente, de leur PSP et du journal ; paiement de test (clé `mk_test_` uniquement) ; ni annulation ni remboursement |
 | `packages/sdk-js` | SDK caisse : `pay`, `status`, `cancel`, `refund`, `receipt`, `waitForFinal` |
+| `sdks/java`, `sdks/dotnet`, `sdks/swift` | Mêmes appels en Java (JVM, Android), C# (.NET Framework, .NET), Swift (iPad, iPhone, Mac) ; tests de bout en bout contre l'API de démo (`.github/workflows/sdks.yml`) ; voir `sdks/README.md` |
+| `packages/checkout-ui` | Écran de paiement prêt à poser, `<meridian-checkout>` : choix et branchement du PSP, encaissement, résultat ; servi sur `/sdk/meridian-checkout.js`, démo `/portal/caisse.html` |
 | `apps/api` | API REST + worker intégré + portail statique |
 | `apps/sim` | Simulateurs PSP fidèles aux API, injection de pannes (`POST /__faults`) |
 | `apps/portal` | Site public : `build.ts` génère au démarrage 30 pages pré-rendues (5 pages × 6 langues : accueil, éditeurs, distributeurs, PSP, démo ; URL localisées, hreflang) et 22 pages FR/EN (`content/` : sécurité, développeurs, contact, protocoles, Stripe Terminal, statut des PSP, accessibilité, mentions légales, confidentialité), `/llms.txt` ; gabarit `public/index.html` ; console `/portal/console.html` (vue d'ensemble, paiements et journal, rapprochement avec export CSV, PSP de chaque caisse, catalogue comparatif avec prix, filtre acceptation / acquisition, « Brancher » et « Ouvrir un compte », borne de démo) |
@@ -105,6 +107,7 @@ L'IA lit et explique ; le calcul et le paiement restent faits par le code. Fourn
 | Conseiller en langage naturel | `POST /v1/ai/advisor` | Mistral Small (`AI_MODEL_ADVISOR`) |
 | Expliquer un paiement (journal signé) | `POST /v1/ai/explain` | Mistral Small (`AI_MODEL_SUPPORT`) |
 | Brouillon de module PSP depuis sa doc | `pnpm module:draft --id … --name … --doc …` | Mistral Medium (`AI_MODEL_MODULEGEN`) |
+| Intégration dans la caisse d'un éditeur | Assistant de code + serveur MCP (`packages/mcp`), puis `pnpm sandbox` | Modèle de l'assistant ; voir `docs/service-integration.md` |
 
 Le coût par offre (`POST /v1/catalogue/estimate`, public) est un calcul déterministe sur les prix publics du catalogue. Les documents ne sont ni conservés ni journalisés ; IBAN, e-mails, téléphones et numéros longs sont masqués avant l'envoi au modèle. Un brouillon de module sort toujours en « preview » et passe la relecture et les 8 scénarios de panne avant publication.
 

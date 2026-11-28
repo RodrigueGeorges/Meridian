@@ -673,13 +673,17 @@ export async function buildServer(o: ServerOptions) {
   // Console (page d'administration) : servie telle quelle, non indexée.
   await app.register(fastifyStatic, {
     root: portalDir, prefix: '/portal/', cacheControl: false, index: false,
-    allowedPath: (path) => /^\/(console\.html|app\.js|styles\.css|fonts\.css|fonts\/.+|logos\/[a-z]+\.svg|exemples\/[a-z-]+\.txt|i18n\/(?!site\/).+)$/.test(path),
+    allowedPath: (path) => /^\/(console\.html|caisse\.html|caisse\.js|caisse\.css|app\.js|styles\.css|fonts\.css|fonts\/.+|logos\/[a-z]+\.svg|exemples\/[a-z-]+\.txt|i18n\/(?!site\/).+)$/.test(path),
     setHeaders: (res, path) => {
       if (path.endsWith('.html')) { res.header('Cache-Control', 'no-cache'); res.header('X-Robots-Tag', 'noindex'); }
       else if (path.includes('/fonts/')) res.header('Cache-Control', 'public, max-age=31536000, immutable');
       else res.header('Cache-Control', 'public, max-age=600, stale-while-revalidate=86400');
     },
   });
+  // Écran de paiement prêt à poser (<meridian-checkout>), chargeable depuis n'importe quelle caisse web.
+  const checkoutJs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'packages', 'checkout-ui', 'src', 'meridian-checkout.js'), 'utf8');
+  app.get('/sdk/meridian-checkout.js', async (_req, reply) => reply.type('text/javascript; charset=utf-8')
+    .header('Cache-Control', 'public, max-age=600').header('access-control-allow-origin', '*').send(checkoutJs));
   app.get('/', async (req, reply) => reply.header('Vary', 'Accept-Language').header('Cache-Control', 'no-cache')
     .redirect(`/${pickLang(req.headers['accept-language'])}/`, 302));
   for (const [path, f] of site.files) app.get(path, async (req, reply) => sendFile(req, reply, f));
