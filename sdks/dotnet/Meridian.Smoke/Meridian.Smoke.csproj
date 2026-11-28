@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Test de bout en bout du SDK contre une API Meridian en mode test : dotnet run --project sdks/dotnet/Meridian.Smoke -->
+  <!-- Test de bout en bout du SDK contre une API Meridian en mode test (voir sdks/README.md). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
